@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='weather.css') }}" />
+</head>
+<body>
+
+  <div class="container">
+    <h1 class="app-title">Weather</h1>
+
+    <form class="search-form" method="POST" action="/">
+      <input
+        class="search-input"
+        type="text"
+        name="city"
+        placeholder="Enter a city..."
+        value="{{ request.form.get('city', '') }}"
+        autocomplete="off"
+        autofocus
+      />
+      <button class="search-btn" type="submit">Search</button>
+    </form>
+
+    {% if error %}
+      <div class="error-box">{{ error }}</div>
+    {% endif %}
+
+    {% if weather %}
+      <div class="weather-card">
+        <div class="card-header">
+          <div class="location">
+            <span class="city-name">{{ weather.city }}</span>
+            <span class="country-badge">{{ weather.country }}</span>
+          </div>
+          <img
+            class="weather-icon"
+            src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+            alt="{{ weather.description }}"
+          />
+        </div>
+
+        <div class="temp-section">
+          <span class="temp-main">{{ weather.temp }}°C</span>
+          <span class="temp-feels">Feels like {{ weather.feels_like }}°C</span>
+        </div>
+
+        <p class="description">{{ weather.description }}</p>
+
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-label">Humidity</span>
+            <span class="stat-value">{{ weather.humidity }}%</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Wind</span>
+            <span class="stat-value">{{ weather.wind }} m/s</span>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+</body>
+</html>
